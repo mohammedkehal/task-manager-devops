@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # 1. Base de données MySQL
+  mysql:
+    image: mysql:8
+    container_name: task-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: taskdb
+    ports:
+      - "3306:3306"
+    networks:
+      - task-network
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  # 2. Backend Spring Boot
+  backend:
+    build: ./backend
+    container_name: task-backend
+    ports:
+      - "8080:8080"
+    environment:
+      # Docker remplace 'localhost' par le nom du service 'mysql'
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/taskdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      - mysql
+    networks:
+      - task-network
+
+  # 3. Frontend Nginx
+  frontend:
+    build: ./frontend
+    container_name: task-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - task-network
+
+networks:
+  task-network:
+    driver: bridge
+
+volumes:
+  mysql-data:

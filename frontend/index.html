@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Police Google Fonts (Inter) pour le look moderne -->
+    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap)" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <img src="images/Logo_2I2S-removebg-preview.png" alt="Logo Master" class="master-logo">
+            <h1>🚀 DevOps Task Manager</h1>
+            <p class="subtitle">Spring Boot • Docker • CI/CD Pipeline</p>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-container">
+            <div class="card stat-card">
+                <h3>Total Tâches</h3>
+                <p id="total-tasks" class="stat-number">0</p>
+            </div>
+            <div class="card stat-card">
+                <h3 class="text-success">Complétées</h3>
+                <p id="done-tasks" class="stat-number">0</p>
+            </div>
+            <div class="card stat-card">
+                <h3 class="text-warning">À faire</h3>
+                <p id="todo-tasks" class="stat-number">0</p>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="grid-layout">
+            
+            <!-- Section Ajout -->
+            <div class="card form-card">
+                <h2>Nouvelle Tâche</h2>
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-title">Titre de la tâche</label>
+                        <input type="text" id="task-title" placeholder="Ex: Configurer Dockerfile..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-status">Statut initial</label>
+                        <select id="task-status">
+                            <option value="TODO">À FAIRE (TODO)</option>
+                            <option value="DONE">TERMINÉ (DONE)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Ajouter la tâche</button>
+                </form>
+            </div>
+
+            <!-- Section Liste -->
+            <div class="card list-card">
+                <h2>Liste des tâches</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Titre</th>
+                                <th>Statut</th>
+                                <th style="text-align: right;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tasks-table-body">
+                            <!-- Les tâches seront insérées ici par JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Technique -->
+        <footer>
+            <div class="system-status">
+                <span class="status-indicator" id="api-status-indicator"></span>
+                API Backend : <span id="api-status-text">Checking...</span>
+            </div>
+            <p>Projet Étudiant Master DevOps</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

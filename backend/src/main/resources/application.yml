@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: task-manager-backend
+  
+  datasource:
+    # URL locale pour la phase 1 (assure-toi que MySQL tourne sur ton PC)
+    # Plus tard, Docker remplacera "localhost" par le nom du service "mysql"
+    url: jdbc:mysql://localhost:3306/taskdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: "" # Change ceci si ton mot de passe local est différent !
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update # Crée la table automatiquement
+    show-sql: true # Affiche les requêtes SQL dans la console (pratique pour débugger)
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info # Expose /actuator/health pour le footer
