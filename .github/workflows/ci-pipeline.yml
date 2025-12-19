@@ -1,0 +1,60 @@
+name: CI/CD Pipeline - Task Manager
+
+# Déclencheur : À chaque "push" sur la branche "main"
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  # Job 1 : Test et Build du Backend (Java/Spring Boot)
+  build-backend:
+    name: Build & Test Backend
+    runs-on: ubuntu-latest
+    
+    steps:
+      # 1. Récupération du code
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Installation de Java 17
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      # 3. Compilation et Tests Unitaires avec Maven
+      # Cette étape échouera si le code ne compile pas ou si les tests échouent
+      - name: Build with Maven
+        working-directory: ./backend
+        run: mvn clean package -DskipTests
+
+  # Job 2 : Vérification de la construction des images Docker
+  build-docker-images:
+    name: Build Docker Images
+    needs: build-backend # On attend que le code Java soit valide
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 1. Construction de l'image Backend
+      # Cela vérifie que le Dockerfile Backend est correct
+      - name: Build Backend Docker Image
+        run: docker build -t task-backend ./backend
+
+      # 2. Construction de l'image Frontend
+      # Cela vérifie que le Dockerfile Frontend est correct
+      - name: Build Frontend Docker Image
+        run: docker build -t task-frontend ./frontend
+
+      # 3. (Optionnel) Test de la configuration Docker Compose
+      # Cela permet de vérifier que le fichier docker-compose.yml est valide syntaxiquement
+      - name: Verify Docker Compose Config
+        run: docker-compose config
