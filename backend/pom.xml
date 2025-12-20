@@ -1,74 +1,7 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" ...
-```
-This looks correct. If the user *has* this content locally, why did the run fail?
-Ah, the run failed on commit `654c51e`. The user might have pushed the *bad* code in `654c51e`.
-If they try to fix it now, and git says "nothing to commit", it means their local file is currently identical to `654c51e`.
-This means their local file **still contains the error** (the markdown links).
-
-The user needs to edit the file `backend/pom.xml` on their computer to remove the `[...]` markdown syntax.
-
-I will explain exactly this: "Git tells you 'nothing to commit' because you haven't saved the changes to the file on your computer yet. The file on your hard drive still contains the error."
-
-I will provide the code block again and tell them to:
-1. Open `backend/pom.xml` in Notepad/Editor.
-2. DELETE everything.
-3. PASTE the correct code.
-4. SAVE.
-5. Then run git commands.
-
-This is a direct assistance query. No canvas edits needed as I can't edit files on their local machine.
-
-The user's query:
-```
-C:\Users\pc\Documents\ton-projet>git add backend/pom.xml
-
-C:\Users\pc\Documents\ton-projet>git commit -m "Fix invalid XML syntax in pom.xml"
-On branch main
-Your branch is up to date with 'origin/main'.
-
-nothing to commit, working tree clean
-
-C:\Users\pc\Documents\ton-projet>git push
-Everything up-to-date
-
-C:\Users\pc\Documents\ton-projet>
-```
-
-My response plan:
-1. State clearly: "This message means you didn't actually change the file on your computer."
-2. Provide the correct XML content again.
-3. Walk through opening the file, pasting, saving, and checking `git status` to confirm changes are detected *before* committing.
-
-One detail: The "Most up-to-date file" in the prompt shows correct XML. This is likely the Canvas state, which I updated in the previous turn. But the user's *local* state is what matters for the git commands. The user's local state is clearly still the old broken version if it matches the broken commit they just pushed (or if they pushed the broken one and haven't touched it since). Actually, if they pushed the broken one, and their local file matches the remote (broken), git status is clean. They must modify the local file to fix it.
-
-Let's verify the broken content. In `backend.zip/backend/pom.xml` (uploaded earlier), it had:
-`xmlns="[http://maven.apache.org/POM/4.0.0](http://maven.apache.org/POM/4.0.0)"`
-This is definitely broken. The user needs to change it to:
-`xmlns="http://maven.apache.org/POM/4.0.0"`
-
-I will simply output the instructions. No new files.
-
-Le message `nothing to commit, working tree clean` veut dire une chose très simple : **Tu n'as pas enregistré la correction dans le fichier sur ton ordinateur.**
-
-Git ne voit aucune différence entre le fichier sur ton disque dur et celui que tu as déjà envoyé (celui qui est cassé).
-
-Il faut absolument que tu **modifies le fichier** avant de faire les commandes Git.
-
-### 🛠️ La procédure pas à pas pour débloquer :
-
-1.  **Ouvre le fichier** sur ton PC :
-    * Va dans le dossier `C:\Users\pc\Documents\ton-projet\backend\`
-    * Fais un clic droit sur `pom.xml` > **Ouvrir avec le Bloc-notes** (ou VS Code).
-
-2.  **Efface TOUT** ce qu'il y a dedans.
-
-3.  **Copie-Colle** ce code correct (sans les crochets `[]` bizarres) :
-
-```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="[http://maven.apache.org/POM/4.0.0](http://maven.apache.org/POM/4.0.0)"
+         xmlns:xsi="[http://www.w3.org/2001/XMLSchema-instance](http://www.w3.org/2001/XMLSchema-instance)"
+         xsi:schemaLocation="[http://maven.apache.org/POM/4.0.0](http://maven.apache.org/POM/4.0.0) [https://maven.apache.org/xsd/maven-4.0.0.xsd](https://maven.apache.org/xsd/maven-4.0.0.xsd)">
     <modelVersion>4.0.0</modelVersion>
     
     <parent>
@@ -89,10 +22,13 @@ Il faut absolument que tu **modifies le fichier** avant de faire les commandes G
     </properties>
 
     <dependencies>
+        <!-- API Web (REST) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>
+
+        <!-- Base de données (JPA + MySQL) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
@@ -102,15 +38,21 @@ Il faut absolument que tu **modifies le fichier** avant de faire les commandes G
             <artifactId>mysql-connector-j</artifactId>
             <scope>runtime</scope>
         </dependency>
+
+        <!-- Monitoring (Pour le footer "Master Level") -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-actuator</artifactId>
         </dependency>
+
+        <!-- Lombok (Pour éviter les getters/setters manuels) -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <optional>true</optional>
         </dependency>
+
+        <!-- Tests -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -127,13 +69,3 @@ Il faut absolument que tu **modifies le fichier** avant de faire les commandes G
         </plugins>
     </build>
 </project>
-```
-
-4.  **SAUVEGARDE** le fichier (`Fichier > Enregistrer` ou `Ctrl + S`).
-
-5.  **Maintenant seulement**, retourne dans ton terminal noir et tape :
-
-```bash
-git add backend/pom.xml
-git commit -m "Correction erreur XML"
-git push
