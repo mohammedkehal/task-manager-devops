@@ -104,18 +104,29 @@ Pour un environnement de production clusterisé :
 📂 Structure du Projet
 
 task-manager-devops/
-├── .github/workflows/   # ⚙️ Pipeline CI/CD
-├── backend/             # ☕ Code Source API (Spring Boot)
-│   ├── Dockerfile       # 🐳 Multi-stage build
-│   └── src/
-├── frontend/            # 🎨 Code Source Interface Web
-│   ├── Dockerfile       # 🐳 Serveur Nginx
-│   └── index.html
-├── k8s/                 # ☸️ Manifestes Kubernetes
-│   ├── mysql.yml
-│   ├── backend.yml
-│   └── frontend.yml
-└── docker-compose.yml   # 🐙 Orchestrateur local
+├── .github/workflows/ # ⚙️ Pipeline CI/CD
+├── backend/ # ☕ Code source API (Spring Boot)
+│ ├── Dockerfile # 🐳 Multi-stage build
+│ └── src/ # 📂 Code source Java
+├── frontend/ # 🎨 Code source Interface Web
+│ ├── Dockerfile # 🐳 Serveur Nginx
+│ └── index.html # 📝 Page principale
+├── k8s/ # ☸️ Manifestes Kubernetes
+│ ├── mysql.yml # 🐬 Déploiement MySQL
+│ ├── backend.yml # ☕ Déploiement backend
+│ └── frontend.yml # 🎨 Déploiement frontend
+└── docker-compose.yml # 🐙 Orchestrateur local
+
+## 🔹 Description rapide
+- **`.github/workflows/`** : Contient les pipelines CI/CD GitHub Actions.  
+- **`backend/`** : Code source Spring Boot + Dockerfile pour construire l'image.  
+- **`frontend/`** : Code source de l'interface web + Dockerfile pour Nginx.  
+- **`k8s/`** : Manifeste Kubernetes pour déployer MySQL, backend et frontend.  
+- **`docker-compose.yml`** : Fichier pour exécuter l'application localement avec Docker Compose.  
+
+---
+
+💡 Cette structure facilite la maintenance, le CI/CD, le déploiement en local et sur Kubernetes.
 
 
 👤 Auteur : Mohammed Kehal – Projet Étudiant Master DevOps
