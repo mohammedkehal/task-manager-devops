@@ -9,6 +9,7 @@ Il illustre un projet complet **Frontend – Backend – Base de données**, con
 ## 🏗️ Architecture Technique
 
 Le projet est divisé en **3 couches distinctes**, chacune exécutée dans un conteneur Docker.
+![alt text](image.png)
 
 | Service   | Technologie                         | Port Docker | Description |
 |----------|-------------------------------------|-------------|-------------|
@@ -56,17 +57,67 @@ Chaque modification du code déclenche automatiquement :
 
 ---
 
-## 🚀 Comment lancer le projet en local ?
+🚀 Comment lancer le projet en local ?
 
-### ✅ Pré-requis
-- Docker Desktop installé et lancé
-- Port **3306 libre** (arrêter XAMPP / WAMP si nécessaire)
+✅ Pré-requis
 
----
+Docker Desktop installé et lancé
 
-### ⚡ Installation rapide
+Port 3306 libre (arrêter XAMPP / WAMP si nécessaire)
 
-#### 1️⃣ Cloner le dépôt
-```bash
-git clone https://github.com/mohammedkehal/task-manager-devops.git
+⚡ Installation rapide (Docker Compose)
+
+1️⃣ Cloner le dépôt
+
+git clone [https://github.com/mohammedkehal/task-manager-devops.git](https://github.com/mohammedkehal/task-manager-devops.git)
 cd task-manager-devops
+
+
+2️⃣ Lancer l'environnement
+
+docker-compose up --build
+
+
+3️⃣ Accéder à l'application
+
+💻 Dashboard Frontend : http://localhost
+
+⚙️ API Backend : http://localhost:8080/api/tasks
+
+🏥 Health Check : http://localhost:8080/actuator/health
+
+☸️ Déploiement Kubernetes (K8s)
+
+Pour un environnement de production clusterisé :
+
+1. Activer Kubernetes dans Docker Desktop.
+
+2. Déployer les manifestes :
+
+ kubectl apply -f k8s/
+
+3. Vérifier les pods :
+
+ kubectl get pods
+
+
+📂 Structure du Projet
+
+task-manager-devops/
+├── .github/workflows/   # ⚙️ Pipeline CI/CD
+├── backend/             # ☕ Code Source API (Spring Boot)
+│   ├── Dockerfile       # 🐳 Multi-stage build
+│   └── src/
+├── frontend/            # 🎨 Code Source Interface Web
+│   ├── Dockerfile       # 🐳 Serveur Nginx
+│   └── index.html
+├── k8s/                 # ☸️ Manifestes Kubernetes
+│   ├── mysql.yml
+│   ├── backend.yml
+│   └── frontend.yml
+└── docker-compose.yml   # 🐙 Orchestrateur local
+
+
+👤 Auteur : Mohammed Kehal – Projet Étudiant Master DevOps
+
+
