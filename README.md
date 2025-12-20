@@ -9,7 +9,8 @@ Il illustre un projet complet **Frontend – Backend – Base de données**, con
 ## 🏗️ Architecture Technique
 
 Le projet est divisé en **3 couches distinctes**, chacune exécutée dans un conteneur Docker.
-![alt text](image.png)
+
+![Architecture du projet](images/image.png)
 
 | Service   | Technologie                         | Port Docker | Description |
 |----------|-------------------------------------|-------------|-------------|
@@ -101,21 +102,22 @@ Pour un environnement de production clusterisé :
  kubectl get pods
 
 
-📂 Structure du Projet
+# 📂 Structure du Projet
 
 task-manager-devops/
-├── .github/workflows/ # ⚙️ Pipeline CI/CD
-├── backend/ # ☕ Code source API (Spring Boot)
-│ ├── Dockerfile # 🐳 Multi-stage build
-│ └── src/ # 📂 Code source Java
-├── frontend/ # 🎨 Code source Interface Web
-│ ├── Dockerfile # 🐳 Serveur Nginx
-│ └── index.html # 📝 Page principale
-├── k8s/ # ☸️ Manifestes Kubernetes
-│ ├── mysql.yml # 🐬 Déploiement MySQL
-│ ├── backend.yml # ☕ Déploiement backend
-│ └── frontend.yml # 🎨 Déploiement frontend
-└── docker-compose.yml # 🐙 Orchestrateur local
+├── .github/workflows/   # ⚙️ Pipeline CI/CD
+├── backend/             # ☕ Code source API (Spring Boot)
+│   ├── Dockerfile       # 🐳 Multi-stage build
+│   └── src/             # 📂 Code source Java
+├── frontend/            # 🎨 Code source Interface Web
+│   ├── Dockerfile       # 🐳 Serveur Nginx
+│   └── index.html       # 📝 Page principale
+├── k8s/                 # ☸️ Manifestes Kubernetes
+│   ├── mysql.yml        # 🐬 Déploiement MySQL
+│   ├── backend.yml      # ☕ Déploiement backend
+│   └── frontend.yml     # 🎨 Déploiement frontend
+└── docker-compose.yml   # 🐙 Orchestrateur local
+
 
 ## 🔹 Description rapide
 - **`.github/workflows/`** : Contient les pipelines CI/CD GitHub Actions.  
