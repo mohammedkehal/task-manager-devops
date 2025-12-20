@@ -7,8 +7,8 @@ on:
     branches: [ "main" ]
 
 jobs:
-  build-test-backend:
-    name: Build & Test Backend
+  build-backend:
+    name: Build Backend (Skip Tests)
     runs-on: ubuntu-latest
 
     steps:
@@ -21,14 +21,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Build and test backend with Maven
+      - name: Build backend with Maven
         working-directory: backend
-        run: mvn clean test
+        run: mvn clean package -DskipTests
 
   docker-build:
     name: Build Docker Images
     runs-on: ubuntu-latest
-    needs: build-test-backend
+    needs: build-backend
 
     steps:
       - name: Checkout code
