@@ -87,7 +87,7 @@ cd task-manager-devops
 
 🏥 Health Check : http://localhost:8080/actuator/health
 
-☸️ Déploiement Kubernetes (K8s)
+## ☸️ Déploiement Kubernetes (K8s)
 
 Pour un environnement de production clusterisé :
 
