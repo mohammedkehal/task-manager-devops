@@ -76,7 +76,7 @@ cd task-manager-devops
 
 2️⃣ Lancer l'environnement
 
-docker-compose up --build
+**`docker-compose up --build`**
 
 
 3️⃣ Accéder à l'application
@@ -95,11 +95,11 @@ Pour un environnement de production clusterisé :
 
 2. Déployer les manifestes :
 
- kubectl apply -f k8s/
+ **`kubectl apply -f k8s/`**
 
 3. Vérifier les pods :
 
- kubectl get pods
+ **`kubectl get pods`**
 
 
 ## 🗂 Structure du Projet
