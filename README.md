@@ -102,8 +102,9 @@ Pour un environnement de production clusterisé :
  kubectl get pods
 
 
-# 📂 Structure du Projet
+## 🗂 Structure du Projet
 
+```text
 task-manager-devops/
 ├── .github/workflows/   # ⚙️ Pipeline CI/CD
 ├── backend/             # ☕ Code source API (Spring Boot)
@@ -117,7 +118,7 @@ task-manager-devops/
 │   ├── backend.yml      # ☕ Déploiement backend
 │   └── frontend.yml     # 🎨 Déploiement frontend
 └── docker-compose.yml   # 🐙 Orchestrateur local
-
+```
 
 ## 🔹 Description rapide
 - **`.github/workflows/`** : Contient les pipelines CI/CD GitHub Actions.  
