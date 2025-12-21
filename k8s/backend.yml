@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+spec:
+  selector:
+    app: task-backend
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: LoadBalancer  # Expose le service sur le port 8080 de ta machine (localhost)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-deployment
+spec:
+  replicas: 1  # Tu pourrais mettre 2 ou 3 pour la haute disponibilité
+  selector:
+    matchLabels:
+      app: task-backend
+  template:
+    metadata:
+      labels:
+        app: task-backend
+    spec:
+      containers:
+        - name: task-backend
+          # Utilise l'image locale construite précédemment
+          image: task-backend:latest
+          imagePullPolicy: Never  # Important: Force K8s à utiliser l'image locale sans la chercher sur le net
+          ports:
+            - containerPort: 8080
+          env:
+            # On pointe vers le service Kubernetes "mysql-service" au lieu de "mysql" ou "localhost"
+            - name: SPRING_DATASOURCE_URL
+              value: "jdbc:mysql://mysql-service:3306/taskdb?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false"
+            - name: SPRING_DATASOURCE_PASSWORD
+              value: "root"
